@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lang Notebook REPL</title>
+<script>
+  (() => {
+    try {
+      const key = "lang.wasm.repl.theme";
+      const stored = localStorage.getItem(key);
+      const prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = stored || (prefersDark ? "dark" : "light");
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+<link rel="stylesheet" href="./notebook.css" />
+
+<body class="page-repl">
+  <header class="sitebar">
+    <div class="sitebar-inner">
+      <a class="brand" href="../">Lang REPL</a>
+      <div class="tool-actions" aria-label="Notebook controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="clear" type="button">Clear output</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="doc" class="doc" contenteditable="true" spellcheck="false">
+
+      <div class="doc-line heading">Welcome</div>
+      <div class="doc-line note">Put the cursor on any line and press Ctrl+Enter or the run button above to run the line!</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line code">"Hello world!"</div>
+      <div class="doc-line code">a:!10</div>
+      <div class="doc-line code">a+a</div>
+      <div class="doc-line code">+ &lt;- a</div>
+      <div class="doc-line code">{[x] x+x}[21]</div>
+      <div class="doc-line blank"><br></div>
+
+      <div class="doc-line heading">Numbers</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line code">I:5+!10     // integers</div>
+      <div class="doc-line code">I div 2</div>
+      <div class="doc-line code">R:I/3       // rationals</div>
+      <div class="doc-line code">10 {[x]x*x}q&gt; 1/2 // square 1/2 for 10 iterations and show partials</div>
+      <div class="doc-line code">10 {[x]x*x}&lt;p 1/2 // or just get the final result</div>
+      <div class="doc-line code">3.14/1.618  // double</div>
+
+      <div class="doc-line heading">Adverbs</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line note">iteration</div>
+      <div class="doc-line code">names:("Joe";"Mike")</div>
+      <div class="doc-line code">"Hello, ",'&gt;names,&lt;'"!"     // '&gt; each-right, &lt;' each-left</div>
+      <div class="doc-line code">#'names     // count each</div>
+      <div class="doc-line code">"asdf",'"jkl;"</div>
+
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line note">pair scan</div>
+      <div class="doc-line code">show -'d 8 4#!32</div>
+      <div class="doc-line code">{[x] x,x*x}@!12</div>
+      <div class="doc-line blank"><br></div>
+
+      <div class="doc-line heading">Functions</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line code">sq:{[x] x*x}</div>
+      <div class="doc-line code">sq@!10</div>
+      <div class="doc-line code">{[f;x] f x}[sq;12]</div>
+      <div class="doc-line blank"><br></div>
+
+      <div class="doc-line heading">Draw Into The Page</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line note">The canvas below is ordinary DOM state. Any line can target it through the `js.chart` helpers.</div>
+      <div class="doc-line code">js.chart.line["#chart";!50]</div>
+      <div class="doc-line code">js.chart.line["#chart";({[x] x};{[x] x*x};{[x] x*x*x div 9})@'!24]</div>
+      <div class="canvas-wrap" contenteditable="false"><canvas id="chart" width="960" height="360"></canvas></div>
+      <div class="doc-line blank"><br></div>
+
+      <div class="doc-line heading">Scratch</div>
+      <div class="doc-line blank"><br></div>
+      <div class="doc-line code">// add new lines, change existing ones, and rerun anything on screen</div>
+      <div class="doc-line code"></div>
+    </div>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="foot-inner">
+      <div id="status" class="status-chip">Loading...</div>
+      <div class="site-note">Select exact text or place the caret on a line. Ctrl+Enter runs it unchanged.</div>
+    </div>
+  </footer>
+
+  <script type="module" src="./repl.js"></script>
+</body>
